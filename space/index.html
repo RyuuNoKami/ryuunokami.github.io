@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e1c">
+  <title>PortfolioSpace</title>
+  <link rel="stylesheet" href="./space.css?v=touch3">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="cockpit">
+    <canvas id="flight" aria-hidden="true"></canvas>
+    <div id="reticle" class="reticle" aria-hidden="true"></div>
+    <div id="steeringCue" class="steering-cue" aria-hidden="true" hidden>
+      <svg viewBox="0 0 24 24" fill="none" focusable="false">
+        <path d="M4 13 12 5l8 8M7 17l5-5 5 5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="hud-title">PortfolioSpace</h1>
+    <header class="top">
+      <a id="back" class="button" href="../">← Portfolio</a>
+      <span class="coordinates">SPACEPROFILE <b> / </b> FLIGHT DECK</span>
+      <div class="top-actions">
+        <button type="button" id="sound" aria-pressed="false">Sound</button>
+        <button type="button" id="music" aria-pressed="false">Music</button>
+        <button type="button" id="view">Camera</button>
+        <button type="button" id="mobileTour" aria-label="Autopilot" aria-pressed="true">AUTO</button>
+        <button type="button" id="fullscreen" hidden aria-label="Fullscreen">&#x26F6;</button>
+      </div>
+    </header>
+    <nav id="compass" class="compass" aria-label="Navigation compass">
+      <span id="missionStep" class="mission-step" role="status"></span>
+      <strong id="compassTarget" class="compass-target"></strong>
+      <div id="compassTrack" class="compass-track" aria-hidden="true"></div>
+      <span id="compassRange" class="compass-range"></span>
+      <button id="align" class="align-control" type="button" aria-pressed="false" disabled>Align</button>
+    </nav>
+    <div class="tour-deck">
+      <span id="tourStatus" role="status">Guided tour</span>
+      <button id="tour" type="button">Take control</button>
+    </div>
+    <p id="rotateNote" class="rotate-note" role="status"></p>
+    <div class="flight-readouts">
+      <section class="telemetry velocity">
+        <div class="telemetry-top"><span id="speedLabel">Velocity</span><span id="speedMode">Cruise</span></div>
+        <div class="telemetry-read"><strong id="shipSpeed">000</strong><span>u/s</span></div>
+        <progress id="velocityTape" value="0" max="1" aria-label="Velocity"></progress>
+      </section>
+      <section id="scanHud" class="telemetry scan-hud">
+        <div class="telemetry-top"><span id="scanState" aria-live="polite">Ready</span><span id="scanPercent">0%</span></div>
+        <div class="telemetry-read"><strong id="scanTarget"></strong></div>
+        <progress id="progress" value="0" max="1" aria-label="Scan progress"></progress>
+      </section>
+    </div>
+    <div class="controls">
+      <div id="driveStick" class="flight-stick" data-flight-stick="drive" role="group" aria-label="Left stick: thrust, reverse and sideways movement"><span class="stick-knob"></span><span class="stick-label" id="driveStickLabel" aria-hidden="true">Maneuver</span></div>
+      <div id="aimStick" class="flight-stick" data-flight-stick="aim" role="group" aria-label="Right stick: aim and turn"><span class="stick-knob"></span><span class="stick-label" id="aimStickLabel" aria-hidden="true">Aim</span></div>
+      <div class="flight-actions"><button type="button" data-control="brake" id="brake">Brake</button><button type="button" data-control="boost" id="boost">Boost</button><button type="button" data-control="scan" id="scan" class="primary">Scan</button></div>
+    </div>
+    <p id="hint" class="hint keyboard-hint" tabindex="-1">W/S move · mouse drag / arrow keys steer · hold F to scan · V camera</p>
+    <section id="touchLaunch" class="touch-launch" aria-labelledby="touchLaunchTitle" hidden>
+      <div class="touch-launch-card"><h2 id="touchLaunchTitle">Ready for launch?</h2><p id="touchLaunchText">For two-thumb flying, play in landscape.</p><div><button id="touchStart" class="primary" type="button">Launch fullscreen</button><button id="touchSkip" type="button">Continue in browser</button></div></div>
+    </section>
+    <p id="failure" class="failure" role="status">Starting flight deck… <a href="../">Return to the portfolio</a></p>
+    <a id="assetCredits" class="credits" href="./credits.html">Asset credits</a>
+    <dialog id="dossier" aria-labelledby="dossierTitle" aria-describedby="dossierBody">
+      <div id="dossierScroll" class="dossier-scroll">
+        <header class="dossier-cover">
+          <div class="dossier-orbits" aria-hidden="true">
+            <svg viewBox="0 0 220 165" fill="none">
+              <ellipse cx="124" cy="82" rx="90" ry="35" transform="rotate(-24 124 82)" stroke="currentColor" stroke-dasharray="2 5"/>
+              <circle cx="124" cy="82" r="63" stroke="currentColor" opacity=".34"/>
+              <circle cx="124" cy="82" r="48" stroke="currentColor" opacity=".16"/>
+              <path d="M124 9v20m0 106v20M52 82h20m104 0h20" stroke="currentColor" opacity=".55"/>
+              <circle cx="174" cy="39" r="3" fill="currentColor"/>
+              <circle cx="63" cy="126" r="2" fill="currentColor"/>
+            </svg>
+            <span class="dossier-planet"></span>
+          </div>
+          <div class="dossier-cover-inner">
+            <div class="dossier-kicker"><span id="dossierLabel"></span><span id="dossierStatus"></span></div>
+            <p id="dossierSource" class="dossier-source"></p>
+            <h2 id="dossierTitle" tabindex="-1"></h2>
+          </div>
+        </header>
+        <div class="dossier-content">
+          <p id="dossierBody"></p>
+          <ul id="dossierCards" class="dossier-cards"></ul>
+          <div id="dossierActions" class="dossier-actions" hidden></div>
+          <div id="dossierContacts" class="dossier-contacts" hidden></div>
+        </div>
+      </div>
+      <footer class="dialog-actions dossier-footer">
+        <span id="dossierCount" class="dossier-index" aria-hidden="true"></span>
+        <form method="dialog"><button id="close" class="primary">Continue flight</button></form>
+      </footer>
+    </dialog>
+    <dialog id="tourEnd" aria-labelledby="tourEndTitle" aria-describedby="tourEndBody">
+      <div class="tour-end-copy">
+        <p class="label" id="tourEndCount"></p>
+        <h2 id="tourEndTitle" tabindex="-1">Tour complete</h2>
+        <p id="tourEndBody"></p>
+      </div>
+      <footer class="dialog-actions">
+        <a id="tourReturn" class="button primary" href="../">Return to the portfolio</a>
+        <form method="dialog"><button id="tourExplore">Explore freely</button></form>
+      </footer>
+    </dialog>
+  </main>
+  <script type="module">
+    import("./game.js?v=touch3").then(({ start }) => start()).catch(() => {
+      const italian = document.documentElement.lang === "it" || navigator.language.startsWith("it");
+      const message = document.querySelector("#failure");
+      message.firstChild.textContent = italian ? "Il gioco non si è avviato. WebGL potrebbe non essere disponibile. " : "Flight deck unavailable. WebGL may not be supported. ";
+    });
+  </script>
+</body>
+</html>

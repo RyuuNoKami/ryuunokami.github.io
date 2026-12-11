@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      data-i18n-attr="content:meta.description"
+      content="Portfolio of Angelo Flavio Jose Zito Sierra, Software Developer specializing in XR, mobile and real-time 3D, with web and infrastructure projects."
+    />
+    <title data-i18n="meta.title">Angelo Flavio Jose Zito Sierra | Software Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles.css?v=dino-multimedia1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body id="top">
+    <div class="galaxy-stage" aria-hidden="true">
+      <canvas id="galaxy-webgl" class="galaxy-canvas"></canvas>
+      <div class="galaxy-scene">
+        <span class="galaxy-dust dust-a"></span>
+        <span class="galaxy-dust dust-b"></span>
+        <span class="galaxy-dust dust-c"></span>
+        <span class="galaxy-core"></span>
+        <span class="planet planet-hero"></span>
+        <span class="planet planet-projects"></span>
+        <span class="planet planet-case"></span>
+        <span class="planet planet-skills"></span>
+        <span class="planet planet-contact"></span>
+      </div>
+    </div>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Back to top" data-i18n-attr="aria-label:header.brandAria">
+        <span class="brand-mark">AZ</span>
+        <span>Angelo Flavio Jose Zito Sierra</span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Portfolio sections" data-i18n-attr="aria-label:header.navAria">
+          <a href="#portfolio-3d" data-i18n="header.portfolio3d">3D Portfolio</a>
+          <a href="#projects" data-i18n="header.projects">Projects</a>
+          <a href="#case-study" data-i18n="header.caseStudy">Case Study</a>
+          <a href="#skills" data-i18n="header.skills">Skills</a>
+          <a href="#contact" data-i18n="header.contact">Contact</a>
+        </nav>
+        <div class="locale-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:locale.toggleLabel">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-locale="it" aria-pressed="false">IT</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" data-galaxy="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker" data-i18n="hero.kicker">XR / Mobile / Real-time 3D</p>
+          <h1 id="hero-title" data-i18n="hero.title">Software, mobile and XR applications.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">I build mobile and XR apps with Flutter, Unreal Engine and Unity. My personal projects also include web dashboards and automation for development services.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="./space/" data-i18n="mission.launch">Explore in 3D</a>
+            <a class="button secondary" href="#projects" data-i18n="hero.viewProjects">View projects</a>
+            <a class="button secondary" href="#contact" data-i18n="hero.contact">Contact</a>
+          </div>
+        </div>
+
+        <div class="pilot-panel" aria-label="Technical profile summary" data-i18n-attr="aria-label:hero.panelAria">
+          <div class="panel-top">
+            <div>
+              <span class="panel-label" data-i18n="hero.panelLabel">Candidate profile</span>
+              <strong data-i18n="hero.panelRole">Software Developer</strong>
+            </div>
+            <span class="status-dot" data-i18n="hero.status">Available</span>
+          </div>
+          <div class="radar" aria-hidden="true">
+            <i class="radar-sweep"></i>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="stat-grid">
+            <div>
+              <span data-i18n="hero.enginesLabel">Engines</span>
+              <strong data-i18n="hero.enginesValue">Unreal / Unity</strong>
+            </div>
+            <div>
+              <span data-i18n="hero.mobileLabel">Mobile</span>
+              <strong data-i18n="hero.mobileValue">Flutter / Android</strong>
+            </div>
+            <div>
+              <span data-i18n="hero.focusLabel">Focus</span>
+              <strong data-i18n="hero.focusValue">Gameplay Logic</strong>
+            </div>
+            <div>
+              <span data-i18n="hero.backgroundLabel">Background</span>
+              <strong data-i18n="hero.backgroundValue">CAD / 3D / DMU</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio-3d" class="mission-brief" data-galaxy="proof" aria-labelledby="mission-title">
+        <div class="section-heading stacked-heading mission-heading">
+          <h2 id="mission-title" data-i18n="mission.title">Scan the system. Discover the work.</h2>
+          <p class="kicker" data-i18n="mission.kicker">Interactive portfolio mission</p>
+        </div>
+        <div class="mission-copy">
+          <p data-i18n="mission.body">
+            This portfolio can also be explored as a small interactive
+            solar-system experience: scan celestial bodies to discover projects,
+            skills, background and public work.
+          </p>
+          <a class="mission-launch" href="./space/">
+            <span data-i18n="mission.launchEyebrow">Interactive mode</span>
+            <strong data-i18n="mission.launch">Explore in 3D</strong>
+            <i aria-hidden="true">&gt;</i>
+          </a>
+        </div>
+      </section>
+
+      <section id="projects" class="section" data-galaxy="projects">
+        <div class="section-heading stacked-heading">
+          <h2 data-i18n="projects.title">Projects with playable, usable or technical systems behind them.</h2>
+          <p class="kicker" data-i18n="projects.kicker">Selected missions</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div class="project-meta">
+              <span data-i18n="projects.virgo.metaEngine">Unreal Engine</span>
+              <span data-i18n="projects.virgo.metaType">VR / Medical workflow</span>
+            </div>
+            <h3 data-i18n="projects.virgo.title">ViRgo</h3>
+            <p data-i18n="projects.virgo.body">VR application for ocular motility assessment, integrated into a telemedicine workflow.</p>
+            <dl class="project-details">
+              <div>
+                <dt data-i18n="projects.common.role">Role</dt>
+                <dd data-i18n="projects.virgo.role">Unreal / XR Developer</dd>
+              </div>
+              <div>
+                <dt data-i18n="projects.common.built">Built</dt>
+                <dd data-i18n="projects.virgo.built">I built the VR workflow and interactions for Meta Quest in Unreal Engine, integrated the headset with the server over REST/HTTP using C++ and Java components, and handled image and metadata synchronization, testing, builds and deployment.</dd>
+              </div>
+              <div>
+                <dt data-i18n="projects.common.outcome">Outcome</dt>
+                <dd data-i18n="projects.virgo.outcome">A guided assessment workflow for the operator. Co-author of the poster presented at the 5th ICOS.</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a data-config-href="virgo-conference" data-i18n="projects.virgo.conference" href="#" target="_blank" rel="noreferrer">ICOS Amalfi program</a>
+              <a data-config-href="virgo-repository" data-i18n="projects.virgo.relatedRepo" href="#" target="_blank" rel="noreferrer">Related web repository</a>
+            </div>
+          </article>
+
+          <div id="catalog-engineering"><article id="project-catalyst" class="project-card"><div class="project-meta"><span>Go / React / Docker / Kubernetes</span></div><h3>Catalyst Platform</h3><div class="project-gallery" role="group" aria-label="Project gallery"><div class="project-gallery-track" id="gallery-catalyst" tabindex="0"><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/catalyst/dashboard.png" alt="Container management dashboard" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/catalyst/nodes.png" alt="Cluster nodes" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/catalyst/node_designer.png" alt="Subversion service configuration" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/catalyst/node_designer.png" alt="Subversion demo with simulated deployment" loading="lazy" decoding="async" draggable="false"><button type="button" class="project-gallery-demo" tabindex="-1" data-gallery-demo="assets/images/projects/catalyst/demo.gif" data-still="assets/images/projects/catalyst/node_designer.png" data-play="Play demo" data-pause="Stop demo" aria-pressed="false">Play demo</button></div></figure></div><div class="project-gallery-controls"><button type="button" data-gallery-step="-1" aria-controls="gallery-catalyst" aria-label="Previous image" disabled>&larr;</button><output aria-live="polite">1 / 4</output><button type="button" data-gallery-step="1" aria-controls="gallery-catalyst" aria-label="Next image">&rarr;</button></div></div><p>Web dashboard for managing containers and development services on local Kubernetes.</p><p class="project-proof">I built the dashboard and REST API. The demo shows the Subversion workflow, from provisioning to connecting with TortoiseSVN.</p><div class="project-links"><a href="https://github.com/RyuuNoKami/catalyst#demo" target="_blank" rel="noopener noreferrer">Watch the demo</a></div></article></div>
+
+           <article class="project-card">
+            <div class="project-meta">
+              <span data-i18n="projects.humanBody.metaEngine">Unity</span>
+              <span data-i18n="projects.humanBody.metaType">AR education</span>
+            </div>
+            <h3 data-i18n="projects.humanBody.title">Human Body AR Demo</h3>
+            <div data-project-gallery="human-body"><div class="project-gallery" role="group" aria-label="Project gallery"><div class="project-gallery-track" id="gallery-human-body" tabindex="0"><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/human-body/cover.png" alt="Human Body AR artwork" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-01.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: App welcome screen"><img src="assets/images/projects/human-body/screen-01.webp" alt="App welcome screen" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-04.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Opening the AR experience"><img src="assets/images/projects/human-body/screen-04.webp" alt="Opening the AR experience" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-05.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Choosing an AR surface"><img src="assets/images/projects/human-body/screen-05.webp" alt="Choosing an AR surface" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-06.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Placing the anatomy model"><img src="assets/images/projects/human-body/screen-06.webp" alt="Placing the anatomy model" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-07.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Selecting a body system"><img src="assets/images/projects/human-body/screen-07.webp" alt="Selecting a body system" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-08.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Interacting with the anatomy model"><img src="assets/images/projects/human-body/screen-08.webp" alt="Interacting with the anatomy model" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-09.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: AR mode instructions"><img src="assets/images/projects/human-body/screen-09.webp" alt="AR mode instructions" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-10.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Scanning the surface"><img src="assets/images/projects/human-body/screen-10.webp" alt="Scanning the surface" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-11.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Detected surface grid"><img src="assets/images/projects/human-body/screen-11.webp" alt="Detected surface grid" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-12.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Anatomy model placed in AR"><img src="assets/images/projects/human-body/screen-12.webp" alt="Anatomy model placed in AR" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-13.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Nervous system view"><img src="assets/images/projects/human-body/screen-13.webp" alt="Nervous system view" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/human-body/screen-14.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Switching anatomical layers"><img src="assets/images/projects/human-body/screen-14.webp" alt="Switching anatomical layers" loading="lazy" decoding="async" draggable="false"></a></div></figure></div><div class="project-gallery-controls"><button type="button" data-gallery-step="-1" aria-controls="gallery-human-body" aria-label="Previous image" disabled>&larr;</button><output aria-live="polite">1 / 13</output><button type="button" data-gallery-step="1" aria-controls="gallery-human-body" aria-label="Next image">&rarr;</button></div></div></div>
+            <p data-i18n="projects.humanBody.body">Educational Unity app for exploring the human body in augmented reality.</p>
+            <p class="project-proof" data-i18n="projects.humanBody.proof">Full Unity development · UI/UX design collaboration</p>
+            <a data-config-href="human-body-publisher" data-i18n="projects.common.openPublisher" href="#" target="_blank" rel="noreferrer">View on Virtual Factory</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span data-i18n="projects.solarSystem.metaEngine">Unity</span>
+              <span data-i18n="projects.solarSystem.metaType">Mobile learning</span>
+            </div>
+            <h3 data-i18n="projects.solarSystem.title">Discovering Solar System</h3>
+            <div data-project-gallery="solar-system"><div class="project-gallery" role="group" aria-label="Project gallery"><div class="project-gallery-track" id="gallery-solar-system" tabindex="0"><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/solar-system/cover.png" alt="Discovering Solar System preview" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-01.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Planet view: Earth"><img src="assets/images/projects/solar-system/screen-01.webp" alt="Planet view: Earth" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-02.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Solar system overview"><img src="assets/images/projects/solar-system/screen-02.webp" alt="Solar system overview" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-03.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Planetary orbits and distance"><img src="assets/images/projects/solar-system/screen-03.webp" alt="Planetary orbits and distance" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-04.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Solar System AR outdoors"><img src="assets/images/projects/solar-system/screen-04.webp" alt="Solar System AR outdoors" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-05.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Solar system information panel"><img src="assets/images/projects/solar-system/screen-05.webp" alt="Solar system information panel" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/solar-system/screen-06.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Solar System AR indoors"><img src="assets/images/projects/solar-system/screen-06.webp" alt="Solar System AR indoors" loading="lazy" decoding="async" draggable="false"></a></div></figure></div><div class="project-gallery-controls"><button type="button" data-gallery-step="-1" aria-controls="gallery-solar-system" aria-label="Previous image" disabled>&larr;</button><output aria-live="polite">1 / 7</output><button type="button" data-gallery-step="1" aria-controls="gallery-solar-system" aria-label="Next image">&rarr;</button></div></div></div>
+            <p data-i18n="projects.solarSystem.body">Educational Unity app for exploring the Sun and planets in 3D and augmented reality.</p>
+            <p class="project-proof" data-i18n="projects.solarSystem.proof">Full Unity development · UI/UX design collaboration</p>
+            <a data-config-href="solar-system-publisher" data-i18n="projects.common.openPublisher" href="#" target="_blank" rel="noreferrer">View on Virtual Factory</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span data-i18n="projects.securKey.metaEngine">Flutter</span>
+              <span data-i18n="projects.securKey.metaType">Security tool</span>
+            </div>
+            <h3 data-i18n="projects.securKey.title">SecurKey</h3>
+            <div data-project-gallery="securkey"><div class="project-gallery" role="group" aria-label="Project gallery"><div class="project-gallery-track" id="gallery-securkey" tabindex="0"><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/securkey/cover.png" alt="SecurKey artwork" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/securkey/screen-01.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Welcome and registration"><img src="assets/images/projects/securkey/screen-01.webp" alt="Welcome and registration" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/securkey/screen-02.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Creating the app PIN"><img src="assets/images/projects/securkey/screen-02.webp" alt="Creating the app PIN" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/securkey/screen-03.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Attaching documents to a demo entry"><img src="assets/images/projects/securkey/screen-03.webp" alt="Attaching documents to a demo entry" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/securkey/screen-04.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Adding a new service"><img src="assets/images/projects/securkey/screen-04.webp" alt="Adding a new service" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/securkey/screen-05.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Example service fields"><img src="assets/images/projects/securkey/screen-05.webp" alt="Example service fields" loading="lazy" decoding="async" draggable="false"></a></div></figure></div><div class="project-gallery-controls"><button type="button" data-gallery-step="-1" aria-controls="gallery-securkey" aria-label="Previous image" disabled>&larr;</button><output aria-live="polite">1 / 6</output><button type="button" data-gallery-step="1" aria-controls="gallery-securkey" aria-label="Next image">&rarr;</button></div></div></div>
+            <p data-i18n="projects.securKey.body">Mobile password manager.</p>
+            <p class="project-proof" data-i18n="projects.securKey.proof">My contribution: building and updating screens, navigation and data handling in Flutter/Dart.</p>
+            <a data-config-href="securkey-publisher" data-i18n="projects.common.openPublisher" href="#" target="_blank" rel="noreferrer">View on Virtual Factory</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span data-i18n="projects.dino.metaEngine">VR</span>
+              <span data-i18n="projects.dino.metaType">Virtual museum</span>
+            </div>
+            <h3 data-i18n="projects.dino.title">Dino VR Experience</h3>
+            <div data-project-gallery="dino-vr"><div class="project-gallery" role="group" aria-label="Project gallery"><div class="project-gallery-track" id="gallery-dino-vr" tabindex="0"><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/dino-vr/cover.png" alt="Dino VR Experience Steam cover" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-01.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Armored dinosaur in an arid habitat"><img src="assets/images/projects/dino-vr/screen-01.webp" alt="Armored dinosaur in an arid habitat" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-02.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Museum entrance and interactive stations"><img src="assets/images/projects/dino-vr/screen-02.webp" alt="Museum entrance and interactive stations" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-03.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Long-necked dinosaurs near water"><img src="assets/images/projects/dino-vr/screen-03.webp" alt="Long-necked dinosaurs near water" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-04.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Underwater viewing room"><img src="assets/images/projects/dino-vr/screen-04.webp" alt="Underwater viewing room" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-05.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Spinosaurus in a wetland"><img src="assets/images/projects/dino-vr/screen-05.webp" alt="Spinosaurus in a wetland" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-06.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Panoramic window of the underwater room"><img src="assets/images/projects/dino-vr/screen-06.webp" alt="Panoramic window of the underwater room" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><a class="project-gallery-image-link" href="assets/images/projects/dino-vr/screen-07.webp" target="_blank" rel="noopener noreferrer" title="Open full-size image" aria-label="Open full-size image: Overview of the museum hall"><img src="assets/images/projects/dino-vr/screen-07.webp" alt="Overview of the museum hall" loading="lazy" decoding="async" draggable="false"></a></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/dino-vr/video-1.webp" alt="Main trailer" loading="lazy" decoding="async" draggable="false"><button type="button" class="project-gallery-demo" data-gallery-video="https://video.akamai.steamstatic.com/store_trailers/4318300/1737088838/ac6e7567e4c6d8704870fa029637400863ef6192/1770045024/hls_264_master.m3u8?t=1770620547" data-close-video="Close video" data-video-fallback="Watch on Steam" aria-label="Play video: Main trailer">Play video</button></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/dino-vr/video-2.webp" alt="Gameplay video" loading="lazy" decoding="async" draggable="false"><button type="button" class="project-gallery-demo" data-gallery-video="https://video.akamai.steamstatic.com/store_trailers/4318300/629897452/1bd0a399bff7cb151e34c3d0eda6985639c162f8/1770043844/hls_264_master.m3u8?t=1770620548" data-close-video="Close video" data-video-fallback="Watch on Steam" aria-label="Play video: Gameplay video">Play video</button></div></figure><figure class="project-gallery-slide"><div class="project-gallery-frame"><img src="assets/images/projects/dino-vr/video-3.webp" alt="Dino VR Experience trailer" loading="lazy" decoding="async" draggable="false"><button type="button" class="project-gallery-demo" data-gallery-video="https://video.akamai.steamstatic.com/store_trailers/4318300/210289124/80b3335cbbad540de2d1a0e1940339084e3a2402/1770042322/hls_264_master.m3u8?t=1770620550" data-close-video="Close video" data-video-fallback="Watch on Steam" aria-label="Play video: Dino VR Experience trailer">Play video</button></div></figure></div><div class="project-gallery-controls"><button type="button" data-gallery-step="-1" aria-controls="gallery-dino-vr" aria-label="Previous image" disabled>&larr;</button><output aria-live="polite">1 / 11</output><button type="button" data-gallery-step="1" aria-controls="gallery-dino-vr" aria-label="Next image">&rarr;</button></div></div></div>
+            <p data-i18n="projects.dino.body">An explorable virtual museum about dinosaurs and their habitats.</p>
+            <p class="project-proof" data-i18n="projects.dino.proof">My contribution: gameplay review and VR interaction design.</p>
+            <a data-config-href="steam-dino-vr" data-i18n="projects.dino.openSteam" href="#" target="_blank" rel="noreferrer">Open on Steam</a>
+          </article>
+
+          </div>
+        <section id="catalog-games"><h3 class="catalog-heading">Game Jams</h3><div class="project-grid"><article id="project-fablebound" class="project-card"><div class="project-meta"><span>Summer Camp 2026</span></div><h3>FableBound</h3><p>Isometric action-adventure. Explore the map to unlock abilities, fight enemies in fast-paced real-time combat, jump across obstacles and solve puzzles to reach the end.</p><p class="project-proof">Solo project</p></article>
+<article id="project-torchlight" class="project-card"><div class="project-meta"><span>Winter Game Jam 2024</span></div><h3>Torchlight</h3><p>3D platformer where you collect coins and use abilities to reach otherwise inaccessible areas on your way to the end of the level.</p><p class="project-proof">Solo project</p></article>
+<article id="project-acquamorph" class="project-card"><div class="project-meta"><span>Summer Camp 2024</span></div><h3>AcquaMorph</h3><p>An endless runner where the goal is to get as far as you can.</p><p class="project-proof">Solo project</p><div class="project-links"><a href="https://www.prometeo-lab.it/lassociazione/gallery-summer-camp/" target="_blank" rel="noopener noreferrer">Event gallery</a></div></article></div></section>
+      </section>
+
+      <section id="case-study" class="case-band" data-galaxy="case">
+        <div class="case-copy">
+          <p class="kicker" data-i18n="caseStudy.kicker">Case study direction</p>
+          <h2 data-i18n="caseStudy.title">From complex workflow to clear VR interaction.</h2>
+          <p data-i18n="caseStudy.intro">
+            The strongest part of my work is not just using Unreal, Unity or
+            Flutter. It is taking a complex workflow and turning it into a
+            system that people can understand, operate and trust.
+          </p>
+          <p data-i18n="caseStudy.context">ViRgo is a VR app for ocular motility assessment, integrated into a telemedicine workflow.</p>
+        </div>
+        <div class="case-steps" aria-label="Case study ViRgo" data-i18n-attr="aria-label:caseStudy.aria">
+          <div>
+            <span>01</span>
+            <strong data-i18n="caseStudy.problemTitle">Problem</strong>
+            <p data-i18n="caseStudy.problem">Guide the operator through the assessment and keep images and metadata synchronized.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <strong data-i18n="caseStudy.roleTitle">My role</strong>
+            <p data-i18n="caseStudy.role">Developed the Meta Quest VR workflow in Unreal Engine and integrated it with the server.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <strong data-i18n="caseStudy.builtTitle">What I built</strong>
+            <p data-i18n="caseStudy.built">Blueprint interactions, REST/HTTP integration with C++ and Java components, image and metadata synchronization, testing, builds and deployment.</p>
+          </div>
+          <div>
+            <span>04</span>
+            <strong data-i18n="caseStudy.valueTitle">Value</strong>
+            <p data-i18n="caseStudy.value">A usable assessment workflow: clearer for the operator, more controlled during execution and more reliable as a technical system.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section split-section" data-galaxy="skills">
+        <div>
+          <p class="kicker" data-i18n="skills.kicker">Technical loadout</p>
+          <h2 data-i18n="skills.title">A cross-functional skillset for gameplay systems, XR tools and real-time 3D production.</h2>
+        </div>
+        <div class="skill-list">
+          <div>
+            <span>01</span>
+            <h3 data-i18n="skills.realtimeTitle">Real-time 3D</h3>
+            <p data-i18n="skills.realtime">Unreal Engine, Unity, Blueprint, interactive 3D scenes, AR/VR experiences.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3 data-i18n="skills.gameplayTitle">Gameplay Systems & Interaction</h3>
+            <p data-i18n="skills.gameplay">Gameplay logic, interaction loops, selection systems, input handling and readable feedback.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3 data-i18n="skills.mobileTitle">Mobile delivery</h3>
+            <p data-i18n="skills.mobile">Flutter, Dart, Android publishing, data handling and application logic.</p>
+          </div>
+          <div>
+            <span>04</span>
+            <h3 data-i18n="skills.backgroundTitle">Technical 3D background</h3>
+            <p data-i18n="skills.background">CAD, DMU, Siemens NX, Teamcenter, Blender, ZBrush and technical documentation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section evidence-section" data-galaxy="signals">
+        <div class="section-heading stacked-heading">
+          <h2 data-i18n="signals.title">Public signals and continuous practice.</h2>
+          <p class="kicker" data-i18n="signals.kicker">Certifications</p>
+        </div>
+        <div class="badge-row">
+          <img data-config-src="badge-technical-art" data-i18n-attr="alt:signals.technicalArtAlt" src="" alt="Technical Art in Unreal Engine badge" />
+          <img data-config-src="badge-summer-camp" data-i18n-attr="alt:signals.summerCampAlt" src="" alt="Unreal Summer Camp 2024 badge" />
+          <img data-config-src="badge-winter-game-jam" data-i18n-attr="alt:signals.winterJamAlt" src="" alt="Winter Game Jam 2024 badge" />
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section" data-galaxy="contact">
+        <div>
+          <p class="kicker" data-i18n="contact.kicker">Ready for the next build</p>
+          <h2 data-i18n="contact.title">Need gameplay systems, XR tools or a real-time 3D prototype?</h2>
+          <p data-i18n="contact.body">
+            I can help turn complex interaction requirements into clear,
+            usable and production-oriented applications.
+          </p>
+        </div>
+        <div class="contact-panel">
+          <div class="contact-actions">
+            <a class="button primary" data-config-href="email" href="#">angelo96zito@gmail.com</a>
+            <a class="button secondary" data-config-href="telegram" data-i18n="contact.telegram" href="#" target="_blank" rel="noreferrer">Telegram</a>
+            <button class="button secondary qr-toggle" type="button" aria-expanded="false" aria-controls="telegram-qr" data-i18n="contact.qr">QR</button>
+            <a class="button secondary" data-config-href="linkedin" data-i18n="contact.linkedin" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+          <a id="telegram-qr" class="telegram-card" data-config-href="telegram" href="#" target="_blank" rel="noreferrer" hidden>
+            <span data-i18n="contact.telegramQr">Telegram QR</span>
+            <img data-config-src="telegram-qr" data-i18n-attr="alt:contact.telegramQrAlt" src="" alt="Telegram QR code for @RyuuNoKami" />
+            <strong>@RyuuNoKami</strong>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Angelo Flavio Jose Zito Sierra</span>
+      <span data-i18n="footer.role">Software Developer</span>
+    </footer>
+
+    <a class="back-to-top" href="#top" data-back-to-top data-i18n-attr="aria-label:backToTop.aria" aria-label="Back to top">
+      <span aria-hidden="true">^</span>
+    </a>
+
+    <script type="module" src="src/main.js?v=dino-multimedia1"></script>
+  </body>
+</html>
