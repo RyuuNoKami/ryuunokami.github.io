@@ -1,0 +1,177 @@
+/* Touch-only flight deck: header navigation, reachable controls, clear centre. */
+.mobile-bearing,.mobile-distance,#mobileContext { display:none }
+[data-touch-flight] .cockpit { --safe-top:max(.45rem,env(safe-area-inset-top)); --stick:clamp(68px,23dvh,102px) }
+[data-touch-flight] .top {
+ display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);gap:.36rem .45rem;
+}
+[data-touch-flight] .top-actions {align-items:center;justify-content:flex-end;gap:.24rem}
+[data-touch-flight] .top .mobile-hud-icon {
+ position:relative;display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;
+ font-size:0;line-height:1;list-style:none;background:#0a1e2bd9;border:1px solid #48748690;
+ border-radius:.58rem;color:#d9f3ff;cursor:pointer
+}
+[data-touch-flight] .top .mobile-hud-icon:focus-visible {outline:2px solid #fff;outline-offset:2px}
+[data-touch-flight] .mobile-hud-icon::-webkit-details-marker {display:none}
+[data-touch-flight] .mobile-hud-icon::before {
+ /* Keep the icon out of the grid: its accessible label also has a text node. */
+ content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:currentColor;
+ pointer-events:none;
+ mask:var(--hud-icon) center / contain no-repeat
+}
+[data-icon=back] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2012H4m7-7-7%207%207%207%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=orbit] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%226%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2212%22%20rx%3D%2210%22%20ry%3D%223.6%22%20transform%3D%22rotate(-35%2012%2012)%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=map] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%206%206-3%206%203%206-3v15l-6%203-6-3-6%203V6Zm6-3v15m6-12v15%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=view] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012s4-6%2010-6%2010%206%2010%206-4%206-10%206-10-6-10-6Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.6%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=audio] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%209v6h4l5%204V5L8%209H4Zm12%200c2%202%202%204%200%206m2-9c4%203%204%209%200%2012%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=help] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9%209a3%203%200%200%201%206%200c0%202-3%202-3%204m0%203h.01%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=fullscreen] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204H4v5m11-5h5v5M4%2015v5h5m11-5v5h-5%22%2F%3E%3C%2Fsvg%3E") }
+[data-icon=route] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2011a7%207%200%201%200-3%206m3-12v6h-6%22%2F%3E%3C%2Fsvg%3E") }
+[data-touch-flight] .top .compass {
+ width:max-content;max-width:100%;margin:0;justify-self:center;align-self:center;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;gap:.38rem;padding:.38rem .63rem;
+ border:1px solid #48748680;border-radius:.58rem;background:#081827d9;letter-spacing:normal
+}
+[data-touch-flight] .top .compass-target {
+ min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;font-size:.81rem
+}
+[data-touch-flight] .compass-track,[data-touch-flight] .compass-range,[data-touch-flight] #missionStep,
+[data-touch-flight] .sky-names [data-hud-target],[data-touch-flight] .flight-readouts,[data-touch-flight] .stick-label {display:none}
+[data-touch-flight] .mobile-distance:not(:empty) {display:block;white-space:nowrap;color:#a8d7e8}
+[data-touch-flight] .mobile-distance:not(:empty)::before {content:"·";margin-right:.38rem}
+[data-touch-flight] .mobile-bearing:not([hidden]) {
+ display:block;width:.86rem;height:.86rem;flex:none;background:#ffdd9c;
+ mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2019V5m-6%206%206-6%206%206%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+ transform:rotate(var(--target-angle,0deg))
+}
+[data-touch-flight] [data-earth-flight] #missionStep {display:block;order:3;white-space:nowrap;font-size:.65rem}
+[data-touch-flight] [data-earth-flight] .mobile-distance,[data-touch-flight] [data-earth-flight] .mobile-bearing,
+[data-touch-flight] [data-earth-flight] #align,[data-touch-flight] [data-earth-flight] #mobileTour {display:none}
+[data-touch-flight][data-walking] .cockpit:not([data-earth-flight]) .compass,
+[data-touch-flight][data-walking] .cockpit:not([data-earth-flight]) .velocity,
+[data-touch-flight][data-walking] .cockpit:not([data-earth-flight]) #mobileTour,
+[data-touch-flight][data-walking] .cockpit:not([data-earth-flight]) #align {display:none}
+[data-touch-flight] #mobileContext {
+ display:flex;position:absolute;z-index:4;bottom:var(--safe-bottom);left:50%;transform:translateX(-50%);
+ width:max-content;max-width:calc(100% - var(--stick)*2 - 2.4rem);gap:.33rem;flex-wrap:wrap;
+ justify-content:center;pointer-events:none
+}
+[data-touch-flight] #mobileContext button:not([hidden]) {
+ position:static;transform:none;pointer-events:auto;font-size:.75rem;min-height:44px;padding:.3rem .56rem
+}
+[data-touch-flight] #mobileContext .landing-offer:not([hidden]) {
+ position:static;transform:none;max-width:100%;background:none;border:0;padding:0
+}
+[data-touch-flight] #mobileContext #approachLandingTitle {display:none}
+[data-touch-flight] #mobileContext:has(#launchShuttle:not([hidden])) #approachLanding {display:none}
+[data-touch-flight] #mobileContext:has(#approachLanding:not([hidden])) #jump {display:none}
+[data-touch-flight] .flight-stick {bottom:var(--safe-bottom)}
+[data-touch-flight] .flight-actions {bottom:var(--safe-bottom);right:calc(var(--safe-right) + var(--stick) + 1rem)}
+[data-touch-flight] .flight-actions button {min-width:46px;min-height:44px;font-size:.72rem}
+[data-touch-flight] #scan:not([data-available]),[data-touch-flight][data-walking] .cockpit:not([data-earth-flight]) #brake {display:none}
+[data-touch-flight] .deck-map {width:clamp(54px,16dvh,78px);bottom:calc(var(--safe-bottom) + var(--stick) + .42rem);right:var(--safe-right)}
+[data-touch-flight] [data-earth-flight] #hangarFlight {bottom:var(--safe-bottom);max-width:calc(100% - var(--stick)*2 - 9rem)}
+[data-touch-flight] [data-earth-flight] #hangarStatus {display:none}
+[data-touch-flight][data-hangar-launch] #mobileContext {display:none}
+[data-touch-flight] [data-earth-flight] #mobileContext {display:none}
+@media (orientation:portrait) {
+ [data-touch-flight] .cockpit {--stick:clamp(72px,23vw,104px)}
+ [data-touch-flight] .flight-actions {right:var(--safe-right);bottom:calc(var(--safe-bottom) + var(--stick) + .45rem)}
+ [data-touch-flight] #mobileContext {bottom:calc(var(--safe-bottom) + var(--stick) + 3.9rem);max-width:calc(100% - 1.2rem)}
+ [data-touch-flight] [data-earth-flight] #hangarFlight {bottom:calc(var(--safe-bottom) + var(--stick) + 3.9rem);max-width:90%}
+ [data-touch-flight] .deck-map {bottom:calc(var(--safe-bottom) + var(--stick) + 3.9rem)}
+}
+@media (max-width:740px) and (orientation:landscape) {
+ [data-touch-flight] #mobileContext {right:auto;max-width:calc(100% - var(--stick)*2 - 8.6rem)}
+ [data-touch-flight] [data-earth-flight] #hangarFlight {max-width:calc(100% - var(--stick)*2 - 7rem)}
+}
+[data-touch-flight] .top .mobile-hud-icon[hidden] {display:none}
+[data-touch-flight] #mobileContext[hidden] {display:none}
+
+[data-touch-flight][data-orbital-atlas] #mobileContext {visibility:hidden;pointer-events:none}
+
+/* Keep flight essentials visible. Walking and cinematics retain their own actions. */
+[data-touch-flight] #fullscreen::after {content:none}
+[data-touch-flight] .top .mobile-hud-icon {flex:0 0 44px}
+[data-touch-flight] #bridgeAtlasAction {color:#bff9ff;border-color:#65d5e0;background:#0b3145ec}
+[data-touch-flight][data-shuttle-flying] .top,
+[data-touch-flight][data-shuttle-flying] .compass,
+[data-touch-flight][data-shuttle-flying] .controls,
+[data-touch-flight][data-shuttle-flying] .controls * {visibility:visible}
+[data-touch-flight][data-shuttle-flying] .top,
+[data-touch-flight][data-shuttle-flying] .top-actions,
+[data-touch-flight][data-shuttle-flying] .flight-stick,
+[data-touch-flight][data-shuttle-flying] .flight-actions button {pointer-events:auto}
+[data-touch-flight][data-shuttle-flying] #openAtlas,
+[data-touch-flight][data-shuttle-flying] #mobileTour {display:none!important}
+[data-touch-flight][data-shuttle-flying] #hangarFlight {
+ bottom:var(--safe-bottom);max-width:calc(100% - var(--stick)*2 - 8.6rem);
+}
+[data-touch-flight] #hangarFlight button {min-height:44px;font-size:.75rem}
+[data-touch-flight][data-shuttle-flying] #hangarStatus {display:none}
+[data-touch-flight][data-shuttle-flying] #hangarFlight {background:none;border:0;padding:0;gap:.32rem}
+@media (orientation:portrait){
+ [data-touch-flight][data-shuttle-flying] #hangarFlight {
+  bottom:calc(var(--safe-bottom) + var(--stick) + 3.9rem);max-width:calc(100% - 1.2rem)
+ }
+}
+
+[data-touch-flight] #fullscreen.mobile-hud-icon:not([hidden]) {display:inline-grid;font-size:0}
+
+#bridgeAtlasAction[hidden] {display:none}
+
+[data-touch-flight] .orbital-name {touch-action:none}
+
+#bridgeTouchRoute[hidden] {display:none}
+[data-touch-flight] #bridgeTouchRoute:not([hidden]) {
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.32rem;
+ background:#081927f2;border:1px solid #477486;border-radius:.65rem;
+ padding:.35rem;pointer-events:auto;font-size:.78rem;
+}
+[data-touch-flight] #bridgeTouchTarget {margin-inline:.35rem;max-width:14rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-touch-flight] #mobileContext:has(#bridgeTouchRoute:not([hidden])) > :not(#bridgeTouchRoute) {display:none}
+[data-icon=heading] { --hud-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2011%2018-8-8%2018-2-8-8-2Z%22%2F%3E%3C%2Fsvg%3E") }
+
+/* One touch toolbar, with navigation distinct from audio, display and help. */
+[data-touch-flight] .top-actions {min-width:0}
+[data-touch-flight] :is(.mobile-hud-primary,.mobile-hud-utilities,.mobile-hud-left) {
+ display:flex;align-items:center;gap:.24rem;min-width:0
+}
+[data-touch-flight] .mobile-hud-utilities {
+ border-inline-start:1px solid #48748670;padding-inline-start:.35rem;margin-inline-start:.1rem
+}
+[data-touch-flight] .top #view {width:70px;flex:0 0 70px}
+[data-touch-flight] #view::before {content:none}
+[data-touch-flight] #view::after {
+ content:attr(data-mobile-label);position:absolute;inset:0;margin:auto;
+ width:max-content;height:max-content;padding-inline-start:calc(17px + .28rem);
+ font:700 .75rem/1.2 system-ui,sans-serif;
+ background:var(--hud-icon) left center / 17px auto no-repeat;pointer-events:none
+}
+[data-touch-flight] .top #view[hidden],
+[data-touch-flight] #leaveWaypoint[data-mobile-unavailable] {display:none}
+[data-touch-flight] #align.mobile-hud-icon {order:4;margin:0;flex:none}
+[data-touch-flight] .top .compass:has(#align:not([hidden])) {padding:.2rem .25rem .2rem .55rem}
+[data-touch-flight] .top .velocity {
+ grid-column:2;grid-row:2;justify-self:center;align-self:start;min-width:0;width:max-content;
+ margin:0;padding:.15rem .38rem;background:#081827bd;border:1px solid #48748666;border-radius:.32rem
+}
+[data-touch-flight] .top .velocity .telemetry-read {margin:0;gap:.26rem;font-size:.67rem}
+[data-touch-flight] .top .velocity :is(.telemetry-top,progress) {display:none}
+[data-touch-flight] [data-earth-flight] .top .velocity,
+[data-touch-flight][data-shuttle-flying] .top .velocity {display:none}
+[data-touch-flight] .flight-audio-menu {z-index:6;left:0;right:auto}
+[data-touch-flight] #flightHelp[open] {display:flex;flex-direction:column;overflow:hidden}
+[data-touch-flight] #flightHelp > :is(header,footer) {flex:none}
+[data-touch-flight] #flightHelpControls {min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+[data-touch-flight] #flightHelp #assetCredits {
+ position:static;transform:none;min-height:44px;min-width:44px;order:-1;
+ padding:.2rem .5rem;line-height:1.2;align-self:center
+}
+@media (orientation:portrait) {
+ [data-touch-flight] .top {grid-template-columns:44px minmax(0,1fr)}
+ [data-touch-flight] .top .compass {grid-row:2;grid-column:1/-1}
+ [data-touch-flight] .mobile-hud-left {grid-column:1/-1;grid-row:1;justify-content:space-between}
+ [data-touch-flight] .mobile-hud-utilities {border:0;padding:0}
+ [data-touch-flight] .top-actions {grid-column:1/-1;grid-row:3;justify-content:center}
+ [data-touch-flight] .top .velocity {grid-column:1/-1;grid-row:4}
+}

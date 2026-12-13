@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortfolioSpace | Discesa lunare</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./lunar/surface.css">
+<script type="importmap">{"imports":{"three":"../experiments/terra-luna/vendor/three.module.js","three/addons/":"../experiments/terra-luna/vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="surface" tabindex="-1" aria-label="Superficie lunare in 3D"></canvas>
+<header><a href="./atlas.html?lang=it">← Atlante</a><p>PORTFOLIOSPACE / PROVA DI VOLO</p><h1>Discesa lunare</h1></header>
+<main>
+ <div id="status" role="status">Caricamento dei rilievi NASA…</div>
+ <div id="readout"><span id="altitude">—</span><span id="detail">—</span></div>
+ <div id="settings">
+  <div class="coordinates">
+   <label>Latitudine <input id="lat" type="number" step="any" min="-90" max="90" value="26.13"></label>
+   <label>Longitudine <input id="lon" type="number" step="any" min="-180" max="180" value="3.63"></label>
+  </div>
+  <div class="actions"><button id="hadley" type="button">Hadley</button><button id="far" type="button">Lato nascosto</button></div>
+  <button id="fly" type="button" disabled>Atterraggio automatico</button>
+ </div>
+ <button id="exit" type="button" hidden>Scendi dalla navetta</button><p class="note" id="walk-hints" hidden>WASD o frecce: muoviti · Spazio: salta · Maiusc: scatto</p><p class="note" id="note"></p>
+</main>
+<footer><a href="https://science.nasa.gov/svs/cgi-moon-kit/" target="_blank" rel="noopener">Rilievi e immagini: NASA SVS / LRO (LOLA, LROC)</a></footer>
+<script type="module" src="./lunar/surface.js?v=shuttle-scale1"></script>
+</body></html>

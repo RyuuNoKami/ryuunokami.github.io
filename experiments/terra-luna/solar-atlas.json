@@ -1,0 +1,406 @@
+{
+  "epochUtc": "2026-12-09T12:00:00Z",
+  "origin": "Sun",
+  "frame": "Ecliptic J2000",
+  "units": "km",
+  "bodies": [
+    {
+      "name": "Sole",
+      "group": "Stella",
+      "positionKm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mercurio",
+      "group": "Pianeta",
+      "positionKm": [
+        -53595637.38210388,
+        -37296328.44175111,
+        1867568.38957957
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27199%27"
+    },
+    {
+      "name": "Venere",
+      "group": "Pianeta",
+      "positionKm": [
+        -27741270.30967897,
+        103872974.6509519,
+        3028173.333555721
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27299%27"
+    },
+    {
+      "name": "Terra",
+      "group": "Pianeta",
+      "positionKm": [
+        33034339.09688114,
+        143601566.3145042,
+        -8784.103304453194
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27399%27"
+    },
+    {
+      "name": "Marte",
+      "group": "Pianeta",
+      "positionKm": [
+        -115768029.660404,
+        214623101.4418275,
+        7336300.737439379
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27499%27"
+    },
+    {
+      "name": "Giove",
+      "group": "Pianeta",
+      "positionKm": [
+        -579641662.0780993,
+        547197019.4289532,
+        10695680.19948998
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27599%27"
+    },
+    {
+      "name": "Saturno",
+      "group": "Pianeta",
+      "positionKm": [
+        1369885121.69505,
+        320879938.0889866,
+        -60118183.88026434
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27699%27"
+    },
+    {
+      "name": "Urano",
+      "group": "Pianeta",
+      "positionKm": [
+        1299204681.573843,
+        2599936388.900378,
+        -7189521.361487508
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27799%27"
+    },
+    {
+      "name": "Nettuno",
+      "group": "Pianeta",
+      "positionKm": [
+        4461738408.124137,
+        239229903.263333,
+        -107746599.0534418
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27899%27"
+    },
+    {
+      "name": "Cerere",
+      "group": "Pianeta nano",
+      "positionKm": [
+        -67406725.09169309,
+        385794094.947598,
+        24629847.80323631
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%271%3B%27"
+    },
+    {
+      "name": "Plutone",
+      "group": "Pianeta nano",
+      "positionKm": [
+        3014423805.348161,
+        -4382602619.937828,
+        -402884953.4143841
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27999%27"
+    },
+    {
+      "name": "Haumea",
+      "group": "Pianeta nano",
+      "positionKm": [
+        -5466937128.582092,
+        -3621052982.086824,
+        3515685101.879663
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27136108%3B%27"
+    },
+    {
+      "name": "Makemake",
+      "group": "Pianeta nano",
+      "positionKm": [
+        -6868817445.745049,
+        -1463598215.138839,
+        3594608625.344086
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27136472%3B%27"
+    },
+    {
+      "name": "Eris",
+      "group": "Pianeta nano",
+      "positionKm": [
+        12723117636.03584,
+        5947393204.914856,
+        -2569834948.412369
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27136199%3B%27"
+    },
+    {
+      "name": "Luna",
+      "group": "Luna",
+      "parent": "Terra",
+      "positionKm": [
+        32978880.08252226,
+        143201262.7118736,
+        -39685.42407004535
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27301%27"
+    },
+    {
+      "name": "Fobos",
+      "group": "Luna",
+      "parent": "Marte",
+      "positionKm": [
+        -115772174.0443439,
+        214614699.2514504,
+        7337836.614939511
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27401%27"
+    },
+    {
+      "name": "Deimos",
+      "group": "Luna",
+      "parent": "Marte",
+      "positionKm": [
+        -115788998.965897,
+        214627441.0957575,
+        7345864.318974406
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27402%27"
+    },
+    {
+      "name": "Io",
+      "group": "Luna",
+      "parent": "Giove",
+      "positionKm": [
+        -580062556.740978,
+        547153443.1147394,
+        10688050.07602745
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27501%27"
+    },
+    {
+      "name": "Europa",
+      "group": "Luna",
+      "parent": "Giove",
+      "positionKm": [
+        -579499593.1850582,
+        547850578.5118948,
+        10718078.11734208
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27502%27"
+    },
+    {
+      "name": "Ganimede",
+      "group": "Luna",
+      "parent": "Giove",
+      "positionKm": [
+        -579193644.5487481,
+        546227771.9407085,
+        10665187.53080001
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27503%27"
+    },
+    {
+      "name": "Callisto",
+      "group": "Luna",
+      "parent": "Giove",
+      "positionKm": [
+        -579439583.1299983,
+        545324886.0782067,
+        10639755.10923061
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27504%27"
+    },
+    {
+      "name": "Encelado",
+      "group": "Luna",
+      "parent": "Saturno",
+      "positionKm": [
+        1369649185.606941,
+        320917640.7134987,
+        -60115111.80110659
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27602%27"
+    },
+    {
+      "name": "Titano",
+      "group": "Luna",
+      "parent": "Saturno",
+      "positionKm": [
+        1368760430.254482,
+        321414011.2239483,
+        -60281688.82523338
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27606%27"
+    },
+    {
+      "name": "Titania",
+      "group": "Luna",
+      "parent": "Urano",
+      "positionKm": [
+        1298818302.280008,
+        2599993860.558574,
+        -7384222.79549408
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27703%27"
+    },
+    {
+      "name": "Tritone",
+      "group": "Luna",
+      "parent": "Nettuno",
+      "positionKm": [
+        4461889552.627702,
+        239520824.7742004,
+        -107611137.2218161
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27801%27"
+    },
+    {
+      "name": "Caronte",
+      "group": "Luna",
+      "parent": "Plutone",
+      "positionKm": [
+        3014423628.726321,
+        -4382592390.641263,
+        -402868242.244813
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27901%27"
+    },
+    {
+      "name": "Vesta",
+      "group": "Asteroide",
+      "positionKm": [
+        310814145.9467994,
+        206369954.7072239,
+        -43973119.42005968
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%274%3B%27"
+    },
+    {
+      "name": "Bennu",
+      "group": "Asteroide",
+      "positionKm": [
+        29556877.13938104,
+        -192562339.5805399,
+        -20446379.92363366
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27101955%3B%27"
+    },
+    {
+      "name": "Ryugu",
+      "group": "Asteroide",
+      "positionKm": [
+        97612587.54681571,
+        -185853073.9128082,
+        15625254.84931904
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27162173%3B%27"
+    },
+    {
+      "name": "67P / Churyumov–Gerasimenko",
+      "group": "Cometa",
+      "positionKm": [
+        48904927.60362681,
+        -627603914.7159692,
+        -36142664.39186826
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27DES%3D67P%3B+CAP%27"
+    },
+    {
+      "name": "Halley",
+      "group": "Cometa",
+      "positionKm": [
+        -2889844990.22821,
+        4110386713.172386,
+        -1472742442.824681
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27DES%3D1P%3B+CAP%27"
+    },
+    {
+      "name": "Voyager 1",
+      "group": "Sonda",
+      "positionKm": [
+        -4823947154.988519,
+        -20550402851.0876,
+        14868513554.93593
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27-31%27"
+    },
+    {
+      "name": "Voyager 2",
+      "group": "Sonda",
+      "positionKm": [
+        5992740679.102139,
+        -15833328686.15813,
+        -13487377240.46288
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27-32%27"
+    },
+    {
+      "name": "New Horizons",
+      "group": "Sonda",
+      "positionKm": [
+        3150558441.543159,
+        -9391311414.574587,
+        345607502.6435785
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27-98%27"
+    },
+    {
+      "name": "Europa Clipper",
+      "group": "Sonda",
+      "positionKm": [
+        30624288.45607579,
+        148646099.3702001,
+        953453.8329298794
+      ],
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=500%4010&REF_SYSTEM=ICRF&REF_PLANE=ECLIPTIC&VEC_CORR=NONE&OUT_UNITS=KM-S&VEC_TABLE=1&TIME_TYPE=UT&TLIST_TYPE=CAL&TLIST=%272026-Dec-09+12%3A00%27&CSV_FORMAT=YES&OBJ_DATA=NO&COMMAND=%27-159%27"
+    },
+    {
+      "name": "Anelli di Saturno",
+      "group": "Regione",
+      "parent": "Saturno",
+      "detail": "Strutture fatte soprattutto di ghiaccio e polvere, attorno al pianeta. La mappa generale non mostra i singoli anelli.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "name": "Fascia principale",
+      "group": "Regione",
+      "bandAu": [
+        2.1,
+        3.3
+      ],
+      "detail": "Regione tra Marte e Giove. Gli estremi disegnati sono indicativi.",
+      "source": "https://science.nasa.gov/solar-system/asteroids/"
+    },
+    {
+      "name": "Fascia di Kuiper",
+      "group": "Regione",
+      "bandAu": [
+        30,
+        50
+      ],
+      "detail": "Regione di corpi ghiacciati oltre Nettuno. La banda è indicativa, non un confine netto.",
+      "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+    },
+    {
+      "name": "Nube di Oort",
+      "group": "Regione",
+      "bandAu": [
+        2000,
+        100000
+      ],
+      "detail": "Involucro ipotizzato molto oltre i pianeti. Non è stato osservato direttamente; il bordo è indicativo.",
+      "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+    }
+  ]
+}

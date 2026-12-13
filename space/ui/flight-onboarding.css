@@ -1,0 +1,52 @@
+
+/* Start of the experience and in-flight reference. */
+.flight-onboarding { width:min(42rem,calc(100% - 1.4rem));max-width:none;max-height:calc(100dvh - 1.5rem);padding:0;
+  overflow:auto;border:1px solid #477086;border-top:2px solid #92def0;background:#0a1928;color:#edf8ff;box-shadow:0 1rem 5rem #000b; }
+.flight-onboarding::backdrop { background:#030910c9;backdrop-filter:blur(3px) }
+.flight-intro-head { padding:1.04rem 1.2rem .72rem;background:linear-gradient(120deg,#193448,#0a1928 70%) }
+.flight-intro-head p:first-child { font:650 .67rem ui-monospace,monospace;letter-spacing:.18em;color:#9ad5e2 }
+.flight-intro-head h2 { margin:.3rem 0 .35rem;font-size:clamp(1.48rem,5vw,2.1rem);line-height:1.12 }
+.flight-intro-head p:last-child { font-size:.88rem }
+.flight-intro-head h2:focus { outline:none }
+.flight-mode-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.66rem;padding:.65rem 1.2rem 1rem }
+.flight-mode-grid .flight-mode-option { display:grid;align-content:start;justify-items:start;text-align:left;gap:.22rem;padding:.78rem;
+  background:#10293b;border-color:#416478;color:#eafaff; }
+.flight-mode-option:hover,.flight-mode-option:focus-visible { background:#183a4d;border-color:#a6e5f6 }
+.flight-mode-icon { color:#9de8f7;font-size:1.45rem;line-height:1 }
+.flight-mode-option strong { font-size:1rem }
+.flight-mode-option small { color:#bcd8e5;font-size:.80rem;line-height:1.4 }
+.flight-intro-footer { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem;
+  padding:.65rem 1.2rem;border-top:1px solid #28465b;background:#0c1e30 }
+.flight-intro-footer a { color:#b8e3f0;font-size:.84rem }
+.flight-intro-footer label { display:flex;align-items:center;gap:.45rem;color:#c6e0e9;font-size:.82rem }
+.flight-intro-footer input { accent-color:#87d5ea;width:1.1rem;height:1.1rem }
+.flight-help { width:min(52rem,calc(100% - 1.4rem)) }
+.flight-help-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.62rem;padding:.58rem 1.2rem }
+.flight-help-group { padding:.62rem;background:#102537;border:1px solid #28465d;border-radius:.5rem }
+.flight-help h3 { margin:.03rem 0 .35rem;color:#cdeff8;font-size:.86rem }
+.flight-help dl { margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.31rem .42rem;align-items:center }
+.flight-help dt { display:flex;align-items:center;gap:.13rem }
+.flight-help dd { margin:0;color:#d4e4ee;font-size:.71rem;line-height:1.22 }
+.flight-help kbd { display:inline-grid;place-items:center;min-width:1.08rem;padding:.14rem .21rem;
+  border:1px solid #5b7a89;border-bottom-width:2px;border-radius:.22rem;background:#172e42;color:#f1fbff;
+  font:650 .63rem ui-monospace,monospace;white-space:nowrap; }
+.flight-mouse { position:relative;display:inline-block;width:.74rem;height:.94rem;border-radius:.35rem;border:1px solid #7dabbc;margin-right:.05rem; }
+.flight-mouse::before { content:"";position:absolute;top:.04rem;width:.25rem;height:.32rem;background:#97e2f2 }
+.flight-mouse.mouse-left::before { left:.045rem;border-radius:.2rem 0 0 0 }
+.flight-mouse.mouse-right::before { right:.045rem;border-radius:0 .2rem 0 0 }
+.flight-mouse.mouse-wheel::before { left:.25rem;width:.12rem;border-radius:.1rem }
+.flight-help-touch { padding:.55rem 1.2rem;color:#b8d7e3;font-size:.8rem }
+#openFlightHelp { min-width:44px;font-weight:750 }
+[data-touch-flight][data-walking] .flight-actions #brake { display:none }
+@media (max-width:540px) {
+ .flight-intro-head,.flight-intro-footer { padding-inline:.72rem }
+ .flight-mode-grid,.flight-help-grid { padding-inline:.72rem }
+ .flight-help-touch { padding-inline:.72rem }
+}
+@media (max-width:360px) {
+ [data-touch-flight] .top .button,[data-touch-flight] .top button,[data-touch-flight] .flight-audio summary { padding-inline:.25rem }
+}
+
+#exitOrbitalAtlas { position:absolute;z-index:5;right:1.2rem;top:1.2rem;background:#0d2639d9 }
+#exitOrbitalAtlas[hidden] { display:none }
+[data-orbital-atlas] :is(.top,.compass,.tour-deck,.flight-readouts,.controls,.credits,.sky-names,.reticle,.steering-cue,.hint) { visibility:hidden;pointer-events:none }

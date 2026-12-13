@@ -1,0 +1,71 @@
+:root {
+  --bg: #05070d;
+  --bg-2: #08111f;
+  --panel: rgba(8, 18, 34, 0.94);
+  --panel-strong: rgba(9, 22, 39, 0.98);
+  --line: rgba(125, 238, 255, 0.22);
+  --line-hot: rgba(255, 65, 91, 0.45);
+  --text: #eef8ff;
+  --muted: #9eb2c7;
+  --cyan: #34e7ff;
+  --red: #ff3d5f;
+  --gold: #ffd166;
+  --green: #54f2a5;
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.38);
+  --galaxy-x: 68vw;
+  --galaxy-y: 22vh;
+  --galaxy-scale: 1;
+  --galaxy-tilt: -16deg;
+  --galaxy-spin: 0deg;
+  --planet-projects-scale: 0.7;
+  --planet-case-scale: 0.58;
+  --planet-skills-scale: 0.55;
+  --planet-contact-scale: 0.62;
+  --ship-x: 50vw;
+  --ship-y: 50vh;
+  --ship-tilt: 0deg;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(255, 61, 95, 0.16), transparent 26rem),
+    radial-gradient(circle at 10% 18%, rgba(52, 231, 255, 0.18), transparent 28rem),
+    linear-gradient(135deg, var(--bg), var(--bg-2) 58%, #130b12);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(52, 231, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 231, 255, 0.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 76%);
+  transform: perspective(800px) rotateX(58deg) translateY(-10vh) scale(1.45);
+  transform-origin: center top;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

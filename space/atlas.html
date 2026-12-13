@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortfolioSpace · Atlante 3D</title>
+<link rel="stylesheet" href="./atlas/atlas.css">
+<script type="importmap">{"imports":{"three":"../experiments/terra-luna/vendor/three.module.js","three/addons/":"../experiments/terra-luna/vendor/addons/"}}</script>
+<header><div><div class="eyebrow">PORTFOLIOSPACE / ATLAS</div><h1 id="title">Sistema Solare</h1></div><nav class="atlas-links" aria-label="Anteprime"><a id="scale" class="action" href="./real-flight.html" target="_blank" rel="noopener">Scala reale ↗</a><a id="back" class="action" href="./?lang=it">Torna al volo</a></nav></header>
+<main><section id="view" tabindex="0" aria-labelledby="maplabel">
+ <h2 id="maplabel" class="sr">Atlante 3D del Sistema Solare</h2><canvas id="chart" aria-hidden="true"></canvas>
+ <div id="labels" aria-label="Oggetti sulla mappa"></div>
+ <div class="tools"><button id="overview">Vista d’insieme</button><button id="plus" aria-label="Zoom +">+</button><button id="minus" aria-label="Zoom −">−</button></div>
+ <div id="footer">Trascina per ruotare · scorri per zoomare</div>
+ </section>
+ <aside><div id="snapshot" class="eyebrow">JPL HORIZONS</div><section id="detail" aria-live="polite"></section>
+ <label id="searchlabel" for="query">Cerca un oggetto</label><input id="query" type="search" placeholder="Saturno, Europa, Voyager…">
+ <label id="filterlabel" for="group">Categoria</label><select id="group"><option value="">All / Tutte</option></select>
+ <small id="count" aria-live="polite">…</small><ul id="results"></ul></aside></main>
+<script type="module" src="./atlas/atlas.js?v=atlas-level2"></script></html>
