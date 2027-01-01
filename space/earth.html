@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortfolioSpace | Golfo di Napoli</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./earth/earth.css?v=landing1">
+<script type="importmap">{"imports":{"three":"../experiments/terra-luna/vendor/three.module.js","three/addons/":"../experiments/terra-luna/vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="flight" aria-label="Discesa in 3D verso il Golfo di Napoli"></canvas>
+<header><a id="earth-back" href="./atlas.html?lang=it">← Atlante</a><p>PORTFOLIOSPACE / TERRA</p><h1 id="earth-title">Golfo di Napoli</h1></header>
+<main>
+ <div class="over"><span class="indicator"></span><span id="phase" role="status">Preparo la rotta…</span></div>
+ <div class="data">
+  <div><small id="earth-height-label">QUOTA</small><strong id="height">—</strong></div>
+  <div><small id="earth-detail-label">DETTAGLIO</small><strong id="lod">—</strong></div>
+ </div>
+ <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+ <button id="start" type="button" disabled>Inizia la discesa</button>
+ <button id="disembark" type="button" hidden>Sbarca</button>
+ <p class="note" id="earth-walk-hint" hidden></p>
+ <p class="note" id="earth-note">Sorvolo automatico. Quota sull’ellissoide WGS84.</p>
+</main>
+<footer><span>Immagini: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Blue Marble</a> e dati Copernicus Sentinel modificati (2025).</span>
+ <span>Rilievi: <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-30</a>. <a href="./README-earth.md">Crediti dati</a></span>
+ <span id="credit-city" hidden>Edifici: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL).</span></footer>
+<script type="module" src="./earth/earth-flight.js?v=earth-landing1"></script>
+</body></html>

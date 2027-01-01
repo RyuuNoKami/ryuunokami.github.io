@@ -1,0 +1,36 @@
+.deck-map { position:absolute;right:1.2rem;bottom:2.48rem;z-index:3;width:9rem;
+  border:1px solid #416680;border-radius:50%;overflow:hidden;background:#081c2be8;box-shadow:0 .25rem .8rem #0008;
+  pointer-events:none; }
+.deck-map[hidden] { display:none }
+.deck-map > strong { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap }
+.deck-map canvas { display:block;width:100%;height:auto }
+[data-touch-flight] .deck-map { right:var(--safe-right);bottom:calc(var(--safe-bottom) + var(--stick) + 2.45rem);width:6.5rem }
+
+/* The circular radar stays independent. The modal is a plain destination menu. */
+.deck-map-dialog { width:min(46rem,94vw);max-width:none;max-height:calc(100dvh - 1.2rem);padding:clamp(.65rem,2vw,1.1rem);
+  border:1px solid #416680;border-radius:.85rem;color:#d4edf5;background:#0b1c2b;box-shadow:0 1rem 5rem #0009;
+  overflow:auto;overscroll-behavior:contain; }
+.deck-map-dialog::backdrop { background:#020913b8 }
+.deck-map-dialog > header { display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin-bottom:.3rem }
+.deck-map-dialog h2,.deck-map-dialog h3 { margin:0;color:#d4edf5;font-family:inherit;text-transform:none;letter-spacing:normal }
+.deck-map-dialog h2 { font-size:clamp(1.05rem,3vw,1.5rem) }
+.deck-map-dialog h3 { font-size:.94rem;line-height:1.3;color:#b8dce8 }
+.deck-map-current-level { color:#a9edff;font-size:.83rem;font-weight:650 }
+.deck-map-help { margin:.25rem 0 .65rem;color:#b1ccdb;font-size:.88rem }
+.deck-map-stop-list { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));align-items:start;gap:.5rem }
+.deck-map-group { min-width:0;padding:.5rem;border:1px solid #32566a;border-radius:.5rem;background:#102537 }
+.deck-map-stop-items { display:grid;gap:.3rem;margin-top:.35rem }
+.deck-map-stop-items button { width:100%;min-width:0;min-height:44px;justify-content:flex-start;text-align:left;
+  padding:.3rem .5rem;font-size:.88rem;line-height:1.25;overflow-wrap:anywhere }
+.deck-map-stop-items button[aria-pressed="true"] { border-color:#ffe4a6;color:#ffe4a6 }
+.deck-map-dialog button:focus-visible { outline:2px solid #a9edff;outline-offset:2px }
+.deck-map-confirm { margin-top:.7rem;padding-top:.45rem;border-top:1px solid #416680 }
+.deck-map-confirm[hidden] { display:none }
+.deck-map-confirm > p { margin:0 0 .3rem;font-size:.9rem;overflow-wrap:anywhere }
+.deck-map-confirm > div { display:flex;flex-wrap:wrap;gap:.34rem }
+@media (max-height:440px) and (orientation:landscape) {
+ .deck-map-dialog {padding:.5rem .65rem}
+ .deck-map-help {margin:.12rem 0 .35rem}
+ .deck-map-group {padding:.35rem}
+ .deck-map-stop-list {gap:.35rem}
+}

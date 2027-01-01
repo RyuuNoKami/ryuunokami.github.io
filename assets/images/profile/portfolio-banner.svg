@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="196" viewBox="0 0 984 196" role="img" aria-labelledby="t d">
+<title id="t">RyuuNoKami portfolio</title><desc id="d">A violet orbital illustration inspired by the 3D portfolio.</desc>
+<defs><linearGradient id="space"><stop stop-color="#081322"/><stop offset="1" stop-color="#251946"/></linearGradient><radialGradient id="planet" cx=".35" cy=".29" r=".72"><stop stop-color="#e0c6ff"/><stop offset=".37" stop-color="#9463dd"/><stop offset="1" stop-color="#27174a"/></radialGradient></defs>
+<rect width="984" height="196" rx="18" fill="url(#space)"/>
+<path d="M37 33H555M37 163H546" stroke="#ad9cf7" stroke-opacity=".3"/>
+<g fill="#e0d9fc" opacity=".8"><circle cx="605" cy="48" r="2"/><circle cx="924" cy="35" r="2"/><circle cx="934" cy="143" r="2"/><circle cx="573" cy="108" r="1.5"/><circle cx="664" cy="160" r="2"/><circle cx="896" cy="91" r="1.6"/><circle cx="731" cy="26" r="1.2"/></g>
+<g transform="translate(785 99) rotate(-17)"><ellipse rx="146" ry="33" fill="none" stroke="#8bd4e2" stroke-opacity=".28"/><circle r="57" fill="url(#planet)"/><path d="M-145 0a146 33 0 0 0 290 0" fill="none" stroke="#c9bbff" stroke-width="2"/><circle cx="124" cy="17" r="4" fill="#94eef2"/></g>
+<g x="37" fill="#f3edff" font-family="system-ui, sans-serif"><text x="37" y="98" font-weight="680" font-size="48">RyuuNoKami</text><text x="39" y="132" fill="#afdfe9" font-size="18" letter-spacing="3">XR / MOBILE / DEVELOPER TOOLS</text></g>
+</svg>

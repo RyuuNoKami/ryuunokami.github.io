@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e1c">
+  <title>PortfolioSpace</title>
+  <script>
+    // Resolve the initial locale before styles and visible content are parsed.
+    (()=>{let saved;try{saved=localStorage.getItem('portfolio-locale');}catch{}
+      const lang=[new URLSearchParams(location.search).get('lang'),saved,navigator.language]
+        .map(value=>value?.toLowerCase().split('-')[0]).find(value=>value==='it'||value==='en')||'en';
+      document.documentElement.lang=lang;
+    })();
+  </script>
+  <link rel="stylesheet" href="./flight/space.css?v=terminal1">
+  <link rel="stylesheet" href="./ui/flight-onboarding.css?v=terminal1">
+  <link rel="stylesheet" href="./ui/deck-map.css?v=3">
+  <link rel="stylesheet" href="./ui/mobile-hud.css?v=guide2">
+  <script type="importmap">{"imports":{"three":"../experiments/terra-luna/vendor/three.module.js","three/addons/":"../experiments/terra-luna/vendor/addons/"}}</script>
+</head>
+<body>
+  <section id="flightLoading" class="flight-loading" aria-labelledby="flightLoadingTitle" data-stage="0">
+    <div class="flight-loading-card">
+      <p class="flight-loading-kicker"><span class="loading-it">SEQUENZA DI AVVIO</span><span class="loading-en">STARTUP SEQUENCE</span></p>
+      <svg class="flight-loading-orbit" viewBox="0 0 280 172" fill="none" aria-hidden="true" focusable="false">
+        <circle cx="140" cy="86" r="58" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="2 7"/>
+        <circle cx="140" cy="86" r="38" stroke="currentColor" stroke-opacity=".55"/>
+        <ellipse cx="140" cy="86" rx="115" ry="34" transform="rotate(-22 140 86)" stroke="currentColor" stroke-opacity=".65"/>
+        <path d="M140 14v12m0 120v12M68 86H56m156 0h12" stroke="currentColor" stroke-opacity=".65"/>
+        <path d="M140 42l18 42 20 9-5 20-20-10-13 18-13-18-20 10-5-20 20-9z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M140 55v48m-10-7h20M126 124l-5 12m33-12 5 12" stroke="#ffcd7d" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="flight-loading-beacon"><circle cx="242" cy="45" r="7" fill="currentColor" fill-opacity=".2"/><circle cx="242" cy="45" r="3" fill="#ffcd7d"/></g>
+      </svg>
+      <h1 id="flightLoadingTitle">PortfolioSpace</h1>
+      <p id="flightLoadingStatus" role="status"><span class="loading-it">Preparazione della plancia&#8230;</span><span class="loading-en">Preparing the flight deck&#8230;</span></p>
+      <div class="flight-loading-meter"><progress id="flightLoadingProgress" max="3" value="0" aria-label="Startup stages completed"></progress><span id="flightLoadingCount" aria-hidden="true">0 / 3</span></div>
+      <p class="flight-loading-caption"><span class="loading-it">FASI DI AVVIO COMPLETATE</span><span class="loading-en">STARTUP STAGES COMPLETED</span></p>
+      <a id="flightLoadingBack" href="../"><span class="loading-it">Torna al portfolio</span><span class="loading-en">Return to the portfolio</span></a>
+    </div>
+  </section>
+  <script>
+    (()=>{const lang=document.documentElement.lang;
+      document.getElementById('flightLoadingBack').href='../?lang='+lang;
+      document.getElementById('flightLoadingProgress').setAttribute('aria-label',lang==='it'?'Fasi di avvio completate':'Startup stages completed');
+    })();
+  </script>
+  <main class="cockpit" inert aria-busy="true">
+    <canvas id="flight" aria-hidden="true"></canvas>
+    <span id="skyCourseTip" class="sky-course-tip" aria-hidden="true" hidden></span>
+    <button id="exitOrbitalAtlas" type="button" hidden>Close atlas</button>
+    <div id="skyNames" class="sky-names" aria-hidden="true"></div>
+    <div id="reticle" class="reticle" aria-hidden="true" hidden></div>
+    <div id="steeringCue" class="steering-cue" aria-hidden="true" hidden>
+      <svg viewBox="0 0 24 24" fill="none" focusable="false">
+        <path d="M4 13 12 5l8 8M7 17l5-5 5 5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="hud-title">PortfolioSpace</h1>
+    <div class="hud-top">
+    <nav id="compass" class="compass" aria-label="Navigation compass">
+      <span id="missionStep" class="mission-step" role="status"></span>
+      <strong id="compassTarget" class="compass-target"></strong>
+      <div id="compassTrack" class="compass-track" aria-hidden="true"></div>
+      <span id="compassRange" class="compass-range"></span>
+      <button id="align" class="align-control" type="button" aria-pressed="false" disabled>Align</button>
+    </nav>
+    <header class="top">
+      <a id="back" class="button hud-icon" data-icon="back" href="../" aria-label="Return to the portfolio" title="Return to the portfolio">Return to the portfolio</a>
+      <span class="coordinates">SPACEPROFILE <b> / </b> FLIGHT DECK</span>
+      <div class="top-actions">
+        <button type="button" id="openAtlas" class="hud-icon" data-icon="orbit" aria-label="Solar atlas" title="Solar atlas">Atlas</button>
+        <details id="flightAudio" class="flight-audio"><summary id="flightAudioLabel" class="hud-icon" data-icon="music" aria-label="Audio and music" title="Audio and music">Audio</summary>
+          <div class="flight-audio-menu"><button type="button" id="sound" class="hud-icon" data-icon="audio" aria-pressed="false" aria-label="Sound effects" title="Sound effects">Sound</button>
+          <button type="button" id="music" class="hud-icon" data-icon="music" aria-pressed="false" aria-label="Music" title="Music">Music</button></div>
+        </details>
+        <button type="button" id="openFlightHelp" aria-label="Flight controls">?</button>
+        <button type="button" id="view">Camera</button>
+        <button type="button" id="walk" hidden></button>
+        <button type="button" id="liftAction" hidden></button>
+        <button type="button" id="launchShuttle" hidden></button>
+        <button type="button" id="mobileTour" aria-label="Autopilot" aria-pressed="true">AUTO</button>
+        <button type="button" id="captureMouse" class="hud-icon" data-icon="mouse" hidden aria-pressed="false" aria-label="Capture mouse" title="Capture mouse">Capture mouse</button>
+        <button type="button" id="fullscreen" class="hud-icon" data-icon="fullscreen" hidden aria-label="Fullscreen">&#x26F6;</button>
+      </div>
+    </header>
+    <div class="tour-deck" role="group" aria-label="Flight mode" data-mode="guided">
+      <span id="tourStatus" role="status">Guided tour</span>
+      <button id="tour" type="button">Take control</button>
+      <button id="leaveWaypoint" type="button" hidden>Resume itinerary</button>
+      <button id="jump" type="button" hidden></button>
+    </div>
+    </div>
+    <aside id="approachLanding" class="landing-offer" aria-labelledby="approachLandingTitle" hidden>
+      <strong id="approachLandingTitle"></strong>
+      <button id="approachLandingAction" type="button"></button>
+    </aside>
+    <button id="bridgeAtlasAction" type="button" hidden>Atlas</button>
+    <aside id="bridgeTouchRoute" hidden><span id="bridgeTouchTarget"></span><button id="bridgeTouchConfirm" type="button" class="primary">Set course</button><button id="bridgeTouchCancel" type="button">Cancel</button></aside>
+    <aside id="hangarFlight" class="hangar-flight" hidden>
+      <span id="hangarStatus" role="status"></span>
+      <button type="button" id="shuttleReturn" hidden></button>
+      <button type="button" id="dockShuttle" hidden></button>
+    </aside>
+    <div id="shuttleReturnGate" class="shuttle-return-gate" aria-hidden="true" hidden></div>
+    <p id="rotateNote" class="rotate-note" role="status"></p>
+    <div class="hud-bottom">
+    <div class="flight-readouts">
+      <section class="telemetry velocity">
+        <div class="telemetry-top"><span id="speedLabel">Velocity</span><span id="speedMode">Cruise</span></div>
+        <div class="telemetry-read"><strong id="shipSpeed">000</strong><span id="speedUnit">u/s</span></div>
+        <progress id="velocityTape" value="0" max="1" aria-label="Velocity"></progress>
+      </section>
+      <section id="scanHud" class="telemetry scan-hud" hidden>
+        <div class="telemetry-top"><span id="scanState" aria-live="polite">Ready</span><span id="scanPercent">0%</span></div>
+        <div class="telemetry-read"><strong id="scanTarget"></strong></div>
+        <progress id="progress" value="0" max="1" aria-label="Scan progress"></progress>
+      </section>
+    </div>
+    <div class="controls">
+      <div id="driveStick" class="flight-stick" data-flight-stick="drive" role="group" aria-label="Left stick: thrust, reverse and sideways movement"><span class="stick-knob"></span><span class="stick-label" id="driveStickLabel" aria-hidden="true">Maneuver</span></div>
+      <div id="aimStick" class="flight-stick" data-flight-stick="aim" role="group" aria-label="Right stick: aim and turn"><span class="stick-knob"></span><span class="stick-label" id="aimStickLabel" aria-hidden="true">Aim</span></div>
+      <div class="flight-actions"><button type="button" data-control="brake" id="brake">Brake</button><button type="button" data-control="boost" id="boost">Boost</button><button type="button" data-control="scan" id="scan" class="primary">Scan</button></div>
+    </div>
+
+    <aside id="deckMap" class="deck-map" hidden aria-labelledby="deckMapTitle">
+      <strong id="deckMapTitle"></strong>
+      <canvas id="deckMapCanvas" width="192" height="192" role="img"></canvas>
+    </aside>
+    <p id="hint" class="hint keyboard-hint" tabindex="-1">W/S move · mouse drag / arrow keys steer · hold F to scan · V camera</p>
+    <dialog id="touchLaunch" class="touch-launch" aria-labelledby="touchLaunchTitle" aria-describedby="touchLaunchText" hidden>
+      <div class="touch-launch-card"><h2 id="touchLaunchTitle" tabindex="-1">Ready for launch?</h2><p id="touchLaunchText">For two-thumb flying, play in landscape.</p><div><button id="touchStart" class="primary" type="button">Launch fullscreen</button><button id="touchSkip" type="button">Continue in browser</button></div></div>
+    </dialog>
+    <p id="mouseCaptureHint" class="mouse-capture-hint" role="status" hidden></p>
+    <p id="failure" class="failure" role="status" hidden>Starting flight deck… <a href="../">Return to the portfolio</a></p>
+    <a id="assetCredits" class="credits" href="./credits.html">Asset credits</a>
+
+    </div>
+    <dialog id="flightMode" class="flight-onboarding" aria-labelledby="flightModeTitle" aria-describedby="flightModeIntro">
+      <header class="flight-intro-head">
+        <p>PORTFOLIOSPACE</p><h2 id="flightModeTitle" tabindex="-1"></h2><p id="flightModeIntro"></p>
+      </header>
+      <div class="flight-mode-grid">
+        <button class="flight-mode-option" type="button" data-flight-mode="guided">
+          <span class="flight-mode-icon" aria-hidden="true">◎</span><strong id="modeGuided"></strong><small id="modeGuidedText"></small>
+        </button>
+        <button class="flight-mode-option" type="button" data-flight-mode="free">
+          <span class="flight-mode-icon" aria-hidden="true">✦</span><strong id="modeFree"></strong><small id="modeFreeText"></small>
+        </button>
+      </div>
+      <footer class="flight-intro-footer"><a id="modeBack" href="../"></a></footer>
+    </dialog>
+    <dialog id="flightHelp" class="flight-onboarding flight-help" aria-labelledby="flightHelpTitle">
+      <header class="flight-intro-head">
+        <p>PORTFOLIOSPACE</p><h2 id="flightHelpTitle" tabindex="-1"></h2><p id="flightHelpTip"></p>
+      </header>
+      <div id="flightHelpControls"></div>
+      <footer class="flight-intro-footer">
+        <nav id="helpReadingNav" class="reading-nav" aria-label="Guide pages" hidden><button type="button" id="helpPrev" aria-label="Previous page">&#8592;</button><output id="helpPage" aria-live="polite"></output><button type="button" id="helpNext" aria-label="Next page">&#8594;</button></nav>
+        <label><input id="skipFlightHelp" type="checkbox"> <span id="skipFlightHelpLabel"></span></label>
+        <form method="dialog"><button class="primary" id="closeFlightHelp"></button></form>
+      </footer>
+    </dialog>
+    <dialog id="flightAtlas" class="flight-atlas" aria-labelledby="flightAtlasLabel">
+      <header><span id="flightAtlasLabel">Solar atlas</span><form method="dialog"><button id="closeAtlas">Back to flight</button></form></header>
+      <iframe id="atlasFrame" title="3D Solar System atlas"></iframe>
+    </dialog>
+    <dialog id="dossier" aria-labelledby="dossierTitle" aria-describedby="dossierBody">
+      <div id="dossierScroll" class="dossier-scroll">
+        <header class="dossier-cover">
+          <div class="dossier-orbits" aria-hidden="true">
+            <svg viewBox="0 0 220 165" fill="none">
+              <ellipse cx="124" cy="82" rx="90" ry="35" transform="rotate(-24 124 82)" stroke="currentColor" stroke-dasharray="2 5"/>
+              <circle cx="124" cy="82" r="63" stroke="currentColor" opacity=".34"/>
+              <circle cx="124" cy="82" r="48" stroke="currentColor" opacity=".16"/>
+              <path d="M124 9v20m0 106v20M52 82h20m104 0h20" stroke="currentColor" opacity=".55"/>
+              <circle cx="174" cy="39" r="3" fill="currentColor"/>
+              <circle cx="63" cy="126" r="2" fill="currentColor"/>
+            </svg>
+            <span class="dossier-planet"></span>
+          </div>
+          <div class="dossier-cover-inner">
+            <div class="dossier-kicker"><span id="dossierLabel"></span><span id="dossierStatus"></span><label id="dossierArchiveSelector" hidden><span id="dossierArchiveLabel"></span><select id="dossierArchiveSection"></select></label></div>
+            <p id="dossierSource" class="dossier-source"></p>
+            <h2 id="dossierTitle" tabindex="-1"></h2>
+          </div>
+        </header>
+        <div class="dossier-content">
+          <p id="dossierBody"></p>
+          <section id="dossierProjects" class="dossier-projects" aria-label="Projects" hidden></section>
+          <article id="dossierProjectDetail" class="dossier-project-detail" hidden></article>
+          <ul id="dossierCards" class="dossier-cards"></ul>
+          <div id="dossierActions" class="dossier-actions" hidden></div>
+          <div id="dossierContacts" class="dossier-contacts" hidden></div>
+        </div>
+      </div>
+      <footer class="dialog-actions dossier-footer">
+        <span id="dossierCount" class="dossier-index" aria-hidden="true"></span>
+        <button id="dossierProjectBack" type="button" hidden>Back to projects</button>
+        <nav id="dossierReadingNav" class="reading-nav" aria-label="Dossier pages" hidden><button type="button" id="dossierPrev" aria-label="Previous page">&#8592;</button><output id="dossierPage" aria-live="polite"></output><button type="button" id="dossierNext" aria-label="Next page">&#8594;</button></nav>
+        <form method="dialog"><button id="close" class="primary">Continue flight</button></form>
+      </footer>
+    </dialog>
+    <dialog id="tourEnd" aria-labelledby="tourEndTitle" aria-describedby="tourEndBody">
+      <div class="tour-end-copy">
+        <p class="label" id="tourEndCount"></p>
+        <h2 id="tourEndTitle" tabindex="-1">Tour complete</h2>
+        <p id="tourEndBody"></p>
+      </div>
+      <footer class="dialog-actions">
+        <a id="tourReturn" class="button primary" href="../">Return to the portfolio</a>
+        <form method="dialog"><button id="tourExplore">Explore freely</button></form>
+      </footer>
+    </dialog>
+  </main>
+  <script type="module">
+    import("./flight/game.js?v=guide2").then(({ start }) => start()).catch(error => {
+      console.error("PortfolioSpace bootstrap failed",error);
+      const italian = document.documentElement.lang === "it" || navigator.language.startsWith("it");
+      const message = document.querySelector("#failure");
+      document.querySelector("#flightLoading").hidden=true;
+      const cockpit=document.querySelector(".cockpit");cockpit.inert=false;cockpit.removeAttribute("aria-busy");
+      message.hidden=false;
+      message.firstChild.textContent = italian ? "Il gioco non si è avviato. WebGL potrebbe non essere disponibile. " : "Flight deck unavailable. WebGL may not be supported. ";
+    });
+  </script>
+</body>
+</html>

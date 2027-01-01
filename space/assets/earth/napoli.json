@@ -1,0 +1,10 @@
+{
+  "north": 40.985,
+  "south": 40.575,
+  "west": 14.005,
+  "east": 14.65,
+  "width": 775,
+  "height": 493,
+  "terrainSource": "Copernicus_DSM_COG_10_N40_00_E014_00_DEM",
+  "imageSource": "S2B_33TVF_20250809_0_L2A"
+}
